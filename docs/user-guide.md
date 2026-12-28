@@ -1,0 +1,135 @@
+# How to use it
+
+[日本語](ja/user-guide.md)
+
+A guide for people who use the Echo Show. For installing and pairing, see [install.md](install.md). To make it a dedicated machine, see [kiosk.md](kiosk.md).
+
+## Getting started
+
+The first time the app starts, the screen guides you through the setup.
+
+1. Register the SDK token. Enter it on the screen, or send it from a computer with `set-sdk-token.sh` (on Windows, `set-sdk-token.ps1`) from [muserooms/echo](https://github.com/muserooms/echo).
+2. Connect to the Muse app on your phone. Press "Start" on the screen, then add this device in the Muse app.
+3. Choose a passcode (4 to 8 digits) for opening the settings. If you choose "Later", you can set it under "Passcode" in the settings.
+
+When an update adds setup items, the app shows only the new items once after the update.
+
+## Talking to Muse
+
+There are three ways to start a conversation:
+
+- Say "Hey Muse"
+- Tap Muse on the screen
+- Tap the talk card on the right (the card that shows the last conversation)
+
+After "Hey Muse", and when you start with a tap, the connect sound of Muse's own apps plays right away (about half a second). Start talking after it: the microphone waits until it ends.
+
+If you say only a set phrase after "Hey Muse", such as "next track" or "show the weather forecast", the app does just that without opening a conversation. For details, see [quick-actions.md](quick-actions.md).
+
+To end a conversation, say only a word such as "bye" or "that's all", or press the red phone button. If you stay silent, it ends on its own after a while. The silence is counted from when Muse finishes speaking. You can choose how long it waits with "Hang up after silence" in the settings: Short, Standard or Long.
+
+With "Call mode" in the settings, you can choose to talk with voice only or to use video too.
+
+### When Muse calls you
+
+When Muse has something it wants to talk over, for example a video it was making is ready, it can call you. The Echo Show rings: a card shows the avatar's name and what it is about, and Muse calls out to you in its recorded voice, with what it is about in a few words, as a question you can answer with yes or no (for example "The video is ready. Shall we watch it?"). If music from your phone is playing, it goes down meanwhile.
+
+- When the message ends, the microphone opens for 15 seconds, and the card says it is listening for your answer.
+- Say "sure", "yes" or "OK" (or いいよ, うん, はい, どうぞ): the conversation goes on from there and Muse gets to its point. Muse writes its call-out first in the chat chosen on the Echo Show, so the chat reads call-out, your answer, then the conversation.
+- You can say more after it ("sure, what is it?"). "No", "later", a yes that puts it off ("yes, wait a moment"), anything else, or 15 seconds of silence ends the call.
+- Press the green button to start talking at once, with no answer needed. Press the red button to decline.
+
+The right side of the screen stays open from the ring to the end of the conversation, and closes when it ends. Nothing from the room reaches Muse while the message plays.
+
+Muse does not call during a conversation, while the phone is ringing, or while the device you set is away; nor while "Hey Muse" is off, or while the screen rests without listening.
+
+## The button on top of the device
+
+Use the mic button on top of the device like this:
+
+| Action | What happens |
+| --- | --- |
+| Short press | The screen sleeps. While it sleeps, it does not listen for "Hey Muse". Press again or tap the screen to wake it. |
+| Long press | Turns the mic off. The edge of the screen flashes red once. Long press again to turn it back on. |
+
+While the mic is off, you cannot use "Hey Muse" or tap to talk. If you try to talk, "Hold to turn the mic on" shows at the button's position. For details, see [top-button.md](top-button.md).
+
+## Standby screen
+
+The standby screen has three positions. Swipe sideways or tap beside Muse to move between them.
+
+| Position | What shows |
+| --- | --- |
+| Left | Widgets. Muse moves to the right. |
+| Center | Muse only |
+| Right | The talk card. It shows the end of the last conversation. |
+
+After one minute with no use, the screen goes back to its usual position. If there is no use for the time set in "Auto sleep" in the settings, the screen sleeps.
+
+Tap the Muse mark at the top left to open the settings. When "the device you set" is not connected, the app asks for the passcode. You set the passcode under "Passcode" in "This device" in the settings. Until you set it, anyone can open the settings, so set it first ([security.md](security.md)).
+
+## The avatar's room (videos)
+
+The background of the standby screen is a video that Muse made. Your avatar is in a room, and the video changes with the state of the conversation (listening, thinking, speaking). At night (6 p.m. to 6 a.m.), the night video plays if there is one.
+
+Ask Muse "Make a room in MuseRooms" (in Japanese, 「MuseRoomsに部屋を作って」). Muse first talks it over with you, makes a picture of the room alone and one with the avatar in it, and makes the videos once you agree. Until then, an empty white room shows with your avatar in a circle. To go back to no room, ask "Delete the room".
+
+[rooms.md](rooms.md) has the steps with example pictures, the videos Muse makes, what to ask, the generation limit, and how to fix shifts.
+
+## Widgets
+
+Widgets are small panels that Muse makes and shows on the left of the standby screen. Use them for today's weather, your schedule, a news summary and so on.
+
+Ask Muse something like "Make a weather widget" or "Show my schedule every morning from 7 to 9". Several widgets are stacked on top of each other. Swipe a card up or down to switch, and the dots beside the card show which one you are on.
+
+- A widget can show only during set hours, or show right now for a while.
+- If you ask Muse to "make a note", a short note stays at the front on the left. It stays until you delete it.
+- For things you want rebuilt every day, such as a morning news summary, use notices ([notices.md](notices.md)). At a set time, the device asks Muse to rebuild it.
+
+### Allowing network access
+
+By default, a widget page cannot talk to anything outside. If a page needs to fetch data itself, Muse requests the hosts it needs. A dialog then shows on the screen. Choose "Deny", "Allow once" or "Always allow", or say it.
+
+- Permission is per widget.
+- It asks during a call too, and you can answer by voice. "Allow once" lasts until Muse makes the widget again.
+- You can change it later in "Widget network access" in the settings. You can also turn on a host there that you denied by mistake.
+
+For details, see [widgets.md](widgets.md).
+
+## Music over Bluetooth
+
+When you play music from a phone or tablet to the Echo Show over Bluetooth, a now-playing card shows on the standby screen. When playback starts or the track changes, the card shows at the front on the left for 15 seconds. After that, the room picture goes back to the center, and the track name and artist show in the strip at the bottom of the screen. Tap the strip to show the card again.
+
+- Use the previous, play/pause and next buttons.
+- The button at the top right of the card switches to the playlist. Press a track to play it.
+- You can also ask Muse, for example "Play the next track", "What's this song?" or "Show the playlist".
+
+For details, see [bluetooth-music.md](bluetooth-music.md).
+
+## Talk only while the device you set is connected
+
+If you turn on this switch in the settings, you can start a conversation only while the phone or tablet you set is connected over Bluetooth. If you take the device with you when you go out, nobody can talk to the Echo Show left at home.
+
+If you try to start a conversation while the device is away, the edge of the screen flashes red once, and "The device you set is not connected" shows on the standby screen. For details, see [phone-gate.md](phone-gate.md).
+
+## iPhone calls and notifications
+
+When the device you set is an iPhone, the Echo Show shows who is calling in the conversation window while it rings, and its notifications over the clock. While it rings, a conversation with Muse waits and the music stops. Turn on "Share System Notifications" for the Echo Show in the iPhone's Bluetooth settings. In the settings, "iPhone notifications" under "Phone" turns notifications off for each app, and lets Muse read their history. For details, see [phone-gate.md](phone-gate.md#iphone-calls-and-notifications).
+
+## Other things you can ask Muse
+
+- "Tell me when it's ready": Muse can speak in the room even when you are not talking with it. It makes the voice with its own speech and plays it on the Echo Show with `sound.speak` (up to 30 seconds), to tell you something, for example that a video or a widget you asked for is done. While it speaks, Muse talks in its room (the `speak` loop) and music from your phone goes down. It does not open a conversation: to answer, say "Hey Muse". When Muse wants to talk it over, it calls you instead.
+- "Turn the volume down", "Make the screen brighter": changes the volume and brightness.
+- "Show me Spaces", "Open YouTube", "Open the browser": opens the in-app browser (WebView) full screen. If no site is named, it opens muse.ai. Tap the address field in the top bar to enter an address or words to search (if it is not an address, it searches Google). Muse can also read the open page, press links and buttons, type in search fields, scroll and go back to the previous page (for example, "Hey Muse, summarize this page" or "Open the top article"). What Muse does shows on the screen as it happens. While Muse is in control, a blue frame shows around the page and you cannot touch the page. To use it yourself, press "Take over" in the bar or press the back key. During that time Muse cannot control the page (it can still read it). To hand it back, press "Let Muse do it". If Muse does nothing for 45 seconds, you get control again. The device's keyboard has only Latin letters, so to search in Japanese, ask Muse, for example "Hey Muse, search for the weather in Tokyo". The button on the left goes back to the previous page. The full-screen button on videos also works. To close it, ask Muse to "close it" or press the close button at the top right.
+
+## Troubleshooting
+
+| What shows | Meaning and what to do |
+| --- | --- |
+| "The device you set is not connected" | Check the Bluetooth of the device you set. |
+| "Can't reach Muse (tap to reconnect)" | The connection to Muse is lost. It reconnects on its own when Wi-Fi comes back. Tap to try to reconnect right away. |
+| The Muse mark at the top left is gray, with light running across it | Connecting to Muse. You cannot start a conversation until it turns blue; if you try, the edge of the screen flashes red and it tries to connect again at once. |
+| The Muse mark at the top left is gray and still | No Wi-Fi. It connects on its own when Wi-Fi comes back. |
+| The mark at the top left has a slash | The mic is off. Long press the top button to turn it back on. |
+
+For security and privacy, see [security.md](security.md).
