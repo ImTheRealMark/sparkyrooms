@@ -1,0 +1,13 @@
+/backups/
+/downloads/
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+/.cache/
+/.playwright-cli/
+/tools/interop/.venv/
+__pycache__/
