@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.sparkyrooms"
         minSdk = 30
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         buildConfigField("String", "MUSE_GADGET_SDK_VERSION", "\"$museGadgetSdkVersion\"")
         // Where the app looks for new versions (GitHub Releases).
         buildConfigField("String", "UPDATE_REPOSITORY", "\"\"")

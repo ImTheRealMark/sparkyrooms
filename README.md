@@ -6,17 +6,17 @@ SparkyRooms is a fork of [MuseRooms](https://github.com/muserooms/android). It k
 
 No widgets. No quick actions. No blurred swipe card trapping you away from the conversation. Just the room, big Talk and Type buttons, captions, and a screensaver that can start while the tablet is unplugged.
 
-> **Status: v1.0, first build.** The APK is debug-signed and has not yet been fully device-tested. Install it beside MuseRooms, not instead of it, until it has proved itself on your tablet.
+> **Status: v1.1, first build.** The APK is debug-signed and has not yet been fully device-tested. Install it beside MuseRooms, not instead of it, until it has proved itself on your tablet.
 
 ## Download
 
-### [Download SparkyRooms v1.0 APK](https://github.com/ImTheRealMark/sparkyrooms/releases/tag/v1.0)
+### [Download SparkyRooms v1.1 APK](https://github.com/ImTheRealMark/sparkyrooms/releases/tag/v1.1)
 
 - **Version:** 1.0
 - **Package:** `io.github.sparkyrooms`
 - **Size:** about 16 MB
 - **Signing:** debug-signed first build
-- **SHA-256:** `84e747fdf1a7ad461465054de7630e89d4b2c606fc2b29e70b4f7235715548a4`
+- **SHA-256:** `ab5eb96190dafd8bdc90abcbf166a2f18f6a17b4b02a77f4ee6b9a58ad8562af`
 - **Installs beside:** the original MuseRooms app, so the original stays available as a rollback
 
 Android may warn that the APK came from outside an app store. That is expected for a direct GitHub release. Only install it if you downloaded it from this repository's Releases page, and check the SHA-256 above if you want to verify the file.
@@ -44,7 +44,7 @@ SparkyRooms adds a keyboard route using the Gadget SDK `sendChat` function found
 - Press Enter to send
 - The message goes to the device chat in Muse
 
-Honest limit: a typed message is not the same as a voice call. The reply lands in Muse chat; it is not spoken back through the call captions in v1.0.
+Honest limit: a typed message is not the same as a voice call. The reply lands in Muse chat; it is not spoken back through the call captions in v1.1.
 
 ### Conversation captions
 
@@ -59,13 +59,13 @@ SparkyRooms registers an Android screensaver, also called a DreamService.
 - OLED pixel shift every minute to reduce burn-in risk
 - Tap wakes back into the app
 
-Honest limit: the v1.0 screensaver shows clock text, not the full animated room video. Showing the room itself in screensaver mode is a later step.
+Honest limit: the v1.1 screensaver shows clock text, not the full animated room video. Showing the room itself in screensaver mode is a later step.
 
 ### Crisp text
 
 Text views are forced to native rendering with anti-aliasing and subpixel text, instead of scaled bitmap layers. Talk and Type buttons use native text rendering.
 
-The upstream scaled design canvas remains in v1.0, so final sharpness still needs a screenshot zoom check on a real tablet.
+The upstream scaled design canvas remains in v1.1, so final sharpness still needs a screenshot zoom check on a real tablet.
 
 ### Deliberately removed
 
@@ -91,7 +91,7 @@ Because SparkyRooms uses a different package name, it needs its own SDK token en
 
 ## Install
 
-1. Download the APK from the [v1.0 release](https://github.com/ImTheRealMark/sparkyrooms/releases/tag/v1.0).
+1. Download the APK from the [v1.1 release](https://github.com/ImTheRealMark/sparkyrooms/releases/tag/v1.1).
 2. Install it on the Android tablet. Allow installation from your browser or file manager if Android asks.
 3. Open **SparkyRooms**.
 4. Create a Muse Gadget SDK token at [gadgets.muse.ai](https://gadgets.muse.ai/settings/sdk-tokens).
@@ -116,7 +116,7 @@ Menu names vary by manufacturer. Samsung tablets may place the option under disp
 
 ## First device test checklist
 
-v1.0 needs real-device proof. A useful test report covers:
+v1.1 needs real-device proof. A useful test report covers:
 
 - [ ] APK installs beside MuseRooms
 - [ ] SDK token saves without error
@@ -135,17 +135,17 @@ v1.0 needs real-device proof. A useful test report covers:
 
 Please report the tablet model, Android version, what you tapped, what happened, and a screenshot with any token, email address or other private detail hidden.
 
-## Known limits in v1.0
+## Known limits in v1.1
 
 - **Not fully device-tested yet.** Install, pairing, wake word, tap call, captions, typed send, Samsung screensaver behaviour, font zoom and battery use all need confirmation on hardware.
 - **Debug-signed.** This is a first test build, not a store release.
 - **Typed replies are not spoken.** Type sends to Muse chat; the answer appears there rather than in spoken call captions.
-- **Screensaver is clock text.** The animated room is not shown by the v1.0 DreamService yet.
+- **Screensaver is clock text.** The animated room is not shown by the v1.1 DreamService yet.
 - **Scaled canvas remains.** Native crisp text is forced, but the upstream 960-wide design canvas still scales up on a large tablet.
-- **Permissions are still broad.** v1.0 keeps upstream permissions such as microphone, Bluetooth, location, overlay, wake lock and install packages. Trimming them safely is later work.
+- **Permissions are still broad.** v1.1 keeps upstream permissions such as microphone, Bluetooth, location, overlay, wake lock and install packages. Trimming them safely is later work.
 - **Unit tests were blocked on the build host.** The APK compiled and packaged, but the test task could not run in that environment.
 - **Some repository assets are missing.** Binary images, sounds and workflow files could not be pushed through the connector used for the first source upload, so building from this repository alone may not yet reproduce the release APK exactly.
-- **Room refresh is planned, not in v1.0.** Weekly colour changes, a more technical room style, different creature colours and more creature actions are design goals for later versions, not features of this APK.
+- **Room refresh is planned, not in v1.1.** Weekly colour changes, a more technical room style, different creature colours and more creature actions are design goals for later versions, not features of this APK.
 
 ## Privacy and security
 
@@ -177,7 +177,7 @@ Never post an SDK token, password, email address, device serial number or home n
 
 Planned directions, in rough order:
 
-1. Prove v1.0 on a large tablet and fix install, pairing, tap, captions and screensaver faults found there
+1. Prove v1.1 on a large tablet and fix install, pairing, tap, captions and screensaver faults found there
 2. Show the animated room in screensaver mode, with the same battery and OLED guards
 3. Proper conversation history with clearer back-and-forth captions
 4. Keyboard shortcuts for talk, type, send and end conversation
@@ -198,7 +198,7 @@ The source is an Android Gradle project forked from MuseRooms v0.3.3.
 ./gradlew :app:assembleDebug
 ```
 
-Known caveat: the first public source upload is missing some binary assets and the GitHub workflow files, because the upload route used could not push them. Until those are restored, a clean checkout may not build the same APK as the v1.0 release.
+Known caveat: the first public source upload is missing some binary assets and the GitHub workflow files, because the upload route used could not push them. Until those are restored, a clean checkout may not build the same APK as the v1.1 release.
 
 Never commit an SDK token, keystore, password, local properties file or personal detail.
 

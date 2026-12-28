@@ -613,7 +613,7 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
         val sensitivity = savedSensitivity(callPrefs()?.getString("wake_sensitivity", null))
         _state.update { it.copy(wakeSensitivity = sensitivity) }
         if (phoneWatcher == null) {
-            phoneWatcher = PhoneWatcher(ctx, ::onPhoneConnection).also { it.start() }
+            phoneWatcher = PhoneWatcher(ctx, ::onPhoneConnection).also { runCatching { it.start() } }
             PhoneNotices.initialize(ctx)
             // A ring that was on when the app stopped no longer is.
             quietForRing(false)
@@ -626,7 +626,7 @@ When you enter MuseRooms, and whenever its version above changes, read each guid
             applyPhone(address, prefs?.getString("phone_name", null))
             applyPhoneAutoConnect(prefs?.getBoolean("phone_auto_connect", false) ?: false)
         }
-        BluetoothMusic.start(ctx)
+        runCatching { BluetoothMusic.start(ctx) }
         ensureBackgroundLoops()
     }
 

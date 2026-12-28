@@ -26,15 +26,26 @@ class MuseRoomsService : Service() {
         const val NOTIFICATION_ID = 1001
 
         fun start(context: Context) {
-            val intent = Intent(context, MuseRoomsService::class.java)
-            context.startForegroundService(intent)
+            // SparkyRooms v1.1 crash fix: microphone foreground service must not start
+            // before RECORD_AUDIO is granted (Android 14+ SecurityException, Samsung strict).
+            if (context.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) !=
+                PackageManager.PERMISSION_GRANTED) return
+            try {
+                val intent = Intent(context, MuseRoomsService::class.java)
+                context.startForegroundService(intent)
+            } catch (_: Exception) { /* never crash the UI for the resident service */ }
         }
     }
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
-        startForeground(NOTIFICATION_ID, buildNotification())
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                startForeground(NOTIFICATION_ID, buildNotification(),
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+            } else startForeground(NOTIFICATION_ID, buildNotification())
+        } catch (_: Exception) { stopSelf(); return }
         MuseRoomsRuntime.initialize(this)
     }
 
